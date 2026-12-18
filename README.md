@@ -1,11 +1,31 @@
-# ssc-td
-Code for Successor-Error Amplification in Temporal-Difference Learning (ICLR 2027)
+<h1 align="center">Successor-Error Amplification<br>in Temporal-Difference Learning</h1>
 
-# Successor-Error Amplification in Temporal-Difference Learning
+<p align="center">
+  <strong>Shayan Karimi</strong> · <strong>Richard S. Sutton</strong> · <strong>Arsalan Sharifnassab</strong><br>
+  <em>International Conference on Learning Representations (ICLR 2027)</em>
+</p>
 
-Shayan Karimi, Richard S. Sutton, and Arsalan Sharifnassab · ICLR 2027
+With function approximation, a temporal-difference update at one state can change the prediction at its successor. We call this **successor shift**. Because the successor’s prediction also appears in the bootstrap target, its value error can amplify itself through the update. We call this **successor-error amplification**.
 
-A temporal-difference update can change the prediction at the successor state used in its own bootstrap target. We study when this change helps or harms prediction and evaluate fixed and adaptive Successor-Shift-Controlled TD (SSC-TD).
+```mermaid
+flowchart TB
+    accTitle: Successor-Shift-Controlled Temporal-Difference Learning and Adaptive Successor-Shift-Controlled Temporal-Difference Learning
+    accDescr: The fixed method uses a constant suppression strength. The adaptive method activates suppression when its online estimate indicates harm.
+    F["<b>Successor-Shift-Controlled</b><br/><b>Temporal-Difference Learning</b>"]
+    A["<b>Adaptive Successor-Shift-Controlled</b><br/><b>Temporal-Difference Learning</b>"]
+    F --> C["Use a fixed suppression strength"]
+    A --> D["Activate suppression when the<br/>online estimate indicates harm"]
+    classDef fixed fill:#224CB0,stroke:#224CB0,color:#FFFFFF
+    classDef adaptive fill:#076B63,stroke:#076B63,color:#FFFFFF
+    classDef fixedRule fill:#EAF0FF,stroke:#7998E4,color:#173779
+    classDef adaptiveRule fill:#DFF7F0,stroke:#54B3A3,color:#074C46
+    class F fixed
+    class A adaptive
+    class C fixedRule
+    class D adaptiveRule
+```
+
+The adaptive method estimates the average effect of successor shift on the successor’s squared value error. On the Atari Prediction Benchmark, it reduced lifetime mean squared error relative to standard temporal-difference learning on a majority of games.
 
 ## Experiments
 
@@ -36,10 +56,10 @@ Section 6.1 includes the main plots and training histories. To unpack the [addit
 
 ## Atari prediction
 
-For **streaming prediction**, extract the [20-run experiment package](./6.3-atari-prediction/6.3-atari-prediction/20runs_Experiment_Codes.zip) and open the directory containing `paper_run_atari.py`. The following example uses a 210,000-observation trajectory from the [Atari Prediction Benchmark](https://github.com/kjaved0/atari-prediction-benchmark).
+For **streaming prediction**, extract the [20-run experiment package](./6.3-atari-prediction/6.3-atari-prediction/20runs_Experiment_Codes.zip) and open the directory containing `paper_run_atari.py`. The experiments use trajectories from the [Atari Prediction Benchmark](https://github.com/kjaved0/atari-prediction-benchmark). To see the available options, run
 
 ```bash
-python paper_run_atari.py --dataset Pong.npz --game Pong --seed 202700 --init-std 0.01 --output-dir runs/Pong/seed_202700
+python paper_run_atari.py --help
 ```
 
 For **single-transition and minibatch replay**, extract the [replay experiment package](./6.3-atari-prediction/6.3-atari-prediction/ICLR_Main_Experiments_Minibatch_Uni_Sampling.zip). The package includes saved results and instructions in `Uniform_sampling.md` and `Minibatch_sampling_100K.md`.
