@@ -5,34 +5,43 @@ Code for Successor-Error Amplification in Temporal-Difference Learning (ICLR 202
 
 Shayan Karimi, Richard S. Sutton, and Arsalan Sharifnassab · ICLR 2027
 
-This repository contains the experimental code for Sections 6.1–6.3 of the paper. We study how TD updates affect predictions at successor states and evaluate fixed and adaptive Successor-Shift-Controlled TD (SSC-TD).
+A temporal-difference update can change the prediction at the successor state used in its own bootstrap target. We study when this change helps or harms prediction and evaluate fixed and adaptive Successor-Shift-Controlled TD (SSC-TD).
+
+## Experiments
+
+Each archive corresponds to one section of the paper. Download and extract the experiment of interest.
+
+| Section | Experiment | Files |
+| --- | --- | --- |
+| 6.1 | Successor-error amplification in Mountain Car and CartPole | [Classic control](./6.1-classic-control.zip) |
+| 6.2 | Aligned, alternating, and mixed initial errors on a 20-state cycle | [Circular MDP](./6.2-circular-mdp.zip) |
+| 6.3 | Streaming prediction and uniform replay on 56 Atari games | [Atari prediction](./6.3-atari-prediction.zip) |
 
 ## Quick start
 
-After extracting the supplementary materials, open the folder containing `Effect_EXP_6_1/` and `RING_EXP_6_2/`. Run these commands with Python 3.11.
+With Python 3.11, install the dependencies and run the commands for the extracted experiment from the directory containing its folder.
 
 ```bash
 python -m pip install numpy matplotlib gymnasium scipy Pillow
-python Effect_EXP_6_1/mountaincar_section_6_1_final_axis10_final.py
-python Effect_EXP_6_1/cartpole_section_6_1_final_axis10_final.py
-python RING_EXP_6_2/circular_experiment_section6_2_updated.py
+
+# Section 6.1
+python 6.1-classic-control/mountaincar_section_6_1_final_axis10_final.py
+python 6.1-classic-control/cartpole_section_6_1_final_axis10_final.py
+
+# Section 6.2
+python 6.2-circular-mdp/circular_experiment_section6_2_updated.py
 ```
 
-Section 6.1 measures successor-error amplification in Mountain Car and CartPole. Section 6.2 compares three initial error patterns on a 20-state cycle.
+Section 6.1 includes the main plots and training histories. Additional plots are stored in `supplementary-figures.tar.xz`. To unpack them, run `tar -xf supplementary-figures.tar.xz` inside the experiment folder.
 
-## Atari Prediction Benchmark
+## Atari prediction
 
-Section 6.3 evaluates prediction on 56 Atari games. The original Atari experiments are packaged in two archives.
-
-- `20runs_Experiment_Codes.zip` contains the streaming experiments and analysis scripts.
-- `ICLR_Main_Experiments_Minibatch_Uni_Sampling.zip` contains the single-transition and minibatch replay experiments, including saved results.
-
-For a single streaming run, extract `20runs_Experiment_Codes.zip` and open the folder containing `paper_run_atari.py`. Place a 210,000-observation [Atari Prediction Benchmark](https://github.com/kjaved0/atari-prediction-benchmark) trajectory in that folder as `Pong.npz`. This example uses a Gaussian initialization with standard deviation 0.01.
+Section 6.3 contains two original experiment packages. For streaming prediction, extract `20runs_Experiment_Codes.zip` and open the directory containing `paper_run_atari.py`. With a 210,000-observation trajectory from the [Atari Prediction Benchmark](https://github.com/kjaved0/atari-prediction-benchmark), an example run is
 
 ```bash
 python paper_run_atari.py --dataset Pong.npz --game Pong --seed 202700 --init-std 0.01 --output-dir runs/Pong/seed_202700
 ```
 
-For replay instructions, see `Uniform_sampling.md` and `Minibatch_sampling_100K.md` in the respective experiment folders. The uniform sampling setup script refers to its guide by the original name `README.md`. Plot settings are in `Uniform_plotting.md`.
+For single-transition and minibatch replay, extract `ICLR_Main_Experiments_Minibatch_Uni_Sampling.zip`. See `Uniform_sampling.md` and `Minibatch_sampling_100K.md` in the respective folders for instructions. Both include saved results.
 
-The Atari trajectories, ROMs and cluster-specific `config.env` are external. The Slurm launchers also expect a local `paper_game_order.txt`. The supplied replay manifests list the games and seeds.
+Atari trajectories and ROMs are external. The Slurm launchers also require a local `config.env` and `paper_game_order.txt`.
